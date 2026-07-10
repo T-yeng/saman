@@ -1,0 +1,26 @@
+{
+  "name": "星轨 — T.萨满粉丝平台",
+  "short_name": "星轨",
+  "description": "T.萨满·听潮阁凌音阁虚拟歌手粉丝信息平台。全网最全曲库、直播日程、动态聚合，为满天星而生。",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#0A0A0F",
+  "theme_color": "#FFD700",
+  "orientation": "any",
+  "icons": [
+    {
+      "src": "/images/icon-192.svg",
+      "sizes": "192x192",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "/images/icon-512.svg",
+      "sizes": "512x512",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ],
+  "categories": ["music", "entertainment", "social"],
+  "lang": "zh-CN"
+}
