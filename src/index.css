@@ -1,0 +1,176 @@
+/* ═══════════════════════════════════════════════════════
+   星轨 — T.萨满粉丝平台
+   满天星应援色体系
+   ═══════════════════════════════════════════════════════ */
+
+:root {
+  /* ── 应援主色 ── */
+  --color-star:        #FFD700;   /* 星金 — 按钮、进度条、收藏态 */
+  --color-star-glow:   #FFE44D;   /* 星金亮 — hover 高亮 */
+  --color-star-dim:    #B8960F;   /* 星金暗 — 非活跃态 */
+
+  --color-purple:      #8B5CF6;   /* 星紫 — 声波、链接、选中态 */
+  --color-purple-glow: #A78BFA;   /* 星紫亮 — hover */
+  --color-purple-dim:  #6D28D9;   /* 星紫暗 */
+
+  /* ── 背景 ── */
+  --color-void:        #0A0A0F;   /* 星黑 — 主背景 */
+  --color-surface:     #1A1A2E;   /* 深蓝紫 — 卡片面板 */
+  --color-surface-alt: #12121F;   /* 次级表面 */
+  --color-border:      #2A2A3E;   /* 边框 */
+
+  /* ── 文字 ── */
+  --color-text:        #F5F0E8;   /* 暖白 — 正文 */
+  --color-text-dim:    #C5C0B8;   /* 次要文字 */
+  --color-muted:       #8A8A9A;   /* 弱化文字 */
+
+  /* ── 点缀 ── */
+  --color-rose:        #E05880;   /* 浪漫粉 — 直播、爱心 */
+  --color-success:     #4ADE80;   /* 在线状态 */
+  --color-douyin:      #FF0044;   /* 抖音红 */
+  --color-bilibili:    #FB7299;   /* B站粉 */
+  --color-weibo:       #E6162D;   /* 微博红 */
+
+  /* ── 排版 ── */
+  --font-cn: 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif;
+  --font-en: 'Inter', -apple-system, sans-serif;
+  --radius-sm: 8px;
+  --radius-md: 12px;
+  --radius-lg: 20px;
+  --radius-full: 9999px;
+
+  /* ── 阴影 ── */
+  --shadow-card: 0 4px 24px rgba(0,0,0,0.4);
+  --shadow-glow-star: 0 0 20px rgba(255,215,0,0.15);
+  --shadow-glow-purple: 0 0 20px rgba(139,92,246,0.15);
+
+  /* ── 间距 ── */
+  --space-xs: 4px;
+  --space-sm: 8px;
+  --space-md: 16px;
+  --space-lg: 24px;
+  --space-xl: 32px;
+  --space-2xl: 48px;
+  --space-3xl: 64px;
+}
+
+/* ── 全局重置 ── */
+*, *::before, *::after {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html {
+  font-size: 16px;
+  scroll-behavior: smooth;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+body {
+  font-family: var(--font-cn);
+  background: var(--color-void);
+  color: var(--color-text);
+  line-height: 1.6;
+  min-height: 100vh;
+  overflow-x: hidden;
+}
+
+a {
+  color: var(--color-purple);
+  text-decoration: none;
+  transition: color 0.2s;
+}
+a:hover { color: var(--color-purple-glow); }
+
+button {
+  cursor: pointer;
+  font-family: inherit;
+  border: none;
+  outline: none;
+}
+
+input {
+  font-family: inherit;
+  outline: none;
+  border: none;
+}
+
+/* ── 滚动条 ── */
+::-webkit-scrollbar { width: 6px; }
+::-webkit-scrollbar-track { background: var(--color-surface); }
+::-webkit-scrollbar-thumb {
+  background: var(--color-purple-dim);
+  border-radius: var(--radius-full);
+}
+::-webkit-scrollbar-thumb:hover { background: var(--color-purple); }
+
+/* ── 选择 ── */
+::selection {
+  background: var(--color-purple);
+  color: white;
+}
+
+/* ── 全局布局 ── */
+.app-layout {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+}
+
+.app-main {
+  flex: 1;
+  padding-top: 64px; /* navbar height */
+  padding-bottom: 72px; /* mini-player height when active */
+}
+
+/* ── 工具类 ── */
+.container { max-width: 1200px; margin: 0 auto; padding: 0 var(--space-lg); }
+.sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0,0,0,0); }
+
+/* ── 骨架屏 ── */
+@keyframes shimmer {
+  0% { background-position: -200% 0; }
+  100% { background-position: 200% 0; }
+}
+.skeleton {
+  background: linear-gradient(90deg, var(--color-surface) 25%, var(--color-border) 50%, var(--color-surface) 75%);
+  background-size: 200% 100%;
+  animation: shimmer 1.5s infinite;
+  border-radius: var(--radius-sm);
+}
+
+/* ── 按钮 ── */
+.btn-star {
+  background: linear-gradient(135deg, var(--color-star), var(--color-star-glow));
+  color: var(--color-void);
+  font-weight: 600;
+  padding: 10px 24px;
+  border-radius: var(--radius-full);
+  font-size: 0.95rem;
+  transition: all 0.2s;
+  box-shadow: var(--shadow-glow-star);
+}
+.btn-star:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 0 30px rgba(255,215,0,0.3);
+}
+.btn-outline {
+  background: transparent;
+  color: var(--color-star);
+  border: 1.5px solid var(--color-star);
+  padding: 10px 24px;
+  border-radius: var(--radius-full);
+  font-size: 0.95rem;
+  font-weight: 600;
+  transition: all 0.2s;
+}
+.btn-outline:hover {
+  background: rgba(255,215,0,0.08);
+}
+
+/* ── 平台标签 ── */
+.tag-douyin  { background: var(--color-douyin); color: white; }
+.tag-bilibili { background: var(--color-bilibili); color: white; }
+.tag-weibo   { background: var(--color-weibo); color: white; }
